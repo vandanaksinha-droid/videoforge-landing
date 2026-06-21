@@ -21,6 +21,8 @@
       <li><a href="#how">How it works</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="https://api.usevideoforge.com/?auth=signin" data-track="landing_signin_clicked">Sign In</a></li>
+      <li><a href="https://api.usevideoforge.com/" class="btn btn-primary" data-track="landing_launch_clicked">Launch App</a></li>
     </ul>
   </div>
 </nav>
@@ -32,7 +34,7 @@
     <h1>Create videos faster with AI</h1>
     <p>VideoForge helps creators make videos from images, audio, captions, lyrics, and AI-generated metadata — no video editing experience required.</p>
     <div class="hero-actions">
-      <a href="#pricing" class="btn btn-primary">Get started free</a>
+      <a href="https://api.usevideoforge.com/?auth=signup" class="btn btn-primary" data-track="landing_get_started_clicked">Get started free</a>
       <a href="#features" class="btn btn-outline">See features</a>
     </div>
   </div>
@@ -157,7 +159,7 @@
           <li class="muted">No cloud storage</li>
           <li class="muted">Watermark on exports</li>
         </ul>
-        <a href="#contact" class="plan-cta">Get started free</a>
+        <a href="https://api.usevideoforge.com/?auth=signup" class="plan-cta" data-track="landing_get_started_clicked">Get started free</a>
       </div>
 
       <!-- Pro -->
@@ -227,6 +229,20 @@
     <p class="footer-copy">© 2026 VideoForge. All rights reserved.</p>
   </div>
 </footer>
+
+<!-- ── Landing CTA tracking hooks ──────────────────────
+     Fires landing_get_started_clicked / landing_signin_clicked /
+     landing_launch_clicked via gtag/dataLayer if present, else logs. -->
+<script>
+document.querySelectorAll('[data-track]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    var event = el.getAttribute('data-track');
+    if (typeof window.gtag === 'function') window.gtag('event', event);
+    else if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: event });
+    else console.log('[track]', event);
+  });
+});
+</script>
 
 </body>
 </html>
